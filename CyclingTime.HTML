@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وقت ركوب الردراجات | Cycling Time</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Modern Reset & Dark Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #f1f5f9;
+            display: block;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* القائمة الجانبية مثبتة على اليسار */
+        .sidebar {
+            width: 280px;
+            background: #111827;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-right: 1px solid #1f2937;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 100;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #10b981;
+            text-align: center;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* الأزرار المقوسة والتأثير التفاعلي */
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 22px;
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            /* تصميم مقوس احترافي */
+            border-radius: 35px 12px 35px 12px;
+            background: #1f2937;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn i {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        /* تأثير تقريب الماوس (Hover) */
+        .nav-btn:hover {
+            color: #ffffff;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            /* تغيير الانحناء العكسي عند التحويم */
+            border-radius: 12px 35px 12px 35px;
+            transform: translateX(-8px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+        }
+
+        .nav-btn:hover i {
+            transform: scale(1.2) rotate(-8deg);
+            color: #ffffff;
+        }
+
+        .nav-btn.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 12px 35px 12px 35px;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+        }
+
+        /* منطقة المحتوى الرئيسي */
+        .main-content {
+            margin-left: 280px; /* مساحة للقائمة اليسرى */
+            flex: 1;
+            padding: 60px 50px;
+        }
+
+        /* القسم الرئيسي والألوان */
+        .hero-section {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 60px auto;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #10b981, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #9ca3af;
+            line-height: 1.8;
+        }
+
+        /* معارض الدراجات */
+        .gallery-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            border-right: 4px solid #10b981;
+            padding-right: 15px;
+        }
+
+        .gallery-title {
+            font-size: 1.8rem;
+            color: #f9fafb;
+            font-weight: 700;
+        }
+
+        .bikes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .bike-card {
+            background: #111827;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #1f2937;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .bike-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5);
+            border-color: #10b981;
+        }
+
+        .bike-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .bike-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .bike-info {
+            padding: 24px;
+        }
+
+        .bike-info h3 {
+            font-size: 1.35rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .bike-info p {
+            color: #9ca3af;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* تجاوب الصفحة مع الشاشات الصغيرة */
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            .sidebar { 
+                width: 100%; 
+                height: auto; 
+                position: relative; 
+                border-right: none; 
+                border-bottom: 1px solid #1f2937; 
+            }
+            .main-content { margin-left: 0; padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- القائمة الجانبية على اليد اليسار -->
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="images/ct1.png"  alt="Cycling Time" style="width: 50px; height: auto;">
+            <span>CYCLES TIME</span>
+        </div>
+
+        <a href="#" class="nav-btn active">
+            <i class="fa-solid fa-house"></i>
+            <span>الصفحة الرئيسية</span>
+        </a>
+
+        <a href="#" class="nav-btn">
+            <i class="fa-solid fa-route"></i>
+            <span>الجولات</span>
+        </a>
+
+        <a href="#" class="nav-btn">
+            <i class="fa-solid fa-dumbbell"></i>
+            <span>التدريب</span>
+        </a>
+
+        <a href="#" class="nav-btn">
+            <i class="fa-solid fa-bicycle"></i>
+            <span>تأجير الدراجات</span>
+        </a>
+    </aside>
+
+    <!-- محتوى وسط الصفحة -->
+    <main class="main-content">
+        <section class="hero-section">
+            <h1 class="hero-title">انطلق بشغف مع وقت ركوب الدراجات</h1>
+            <p class="hero-subtitle">
+                مرحباً بك في المنصة المتكاملة لعشاق رياضة الدراجات الهوائية. نوفر لك أفضل الجولات الاستكشافية، برامج التدريب الاحترافية، وخدمة تأجير أحدث الدراجات المجهزة لأعلى معايير الأداء والراحة.
+            </p>
+        </section>
+
+        <div class="gallery-header">
+            <h2 class="gallery-title">نبذه عنا :</h2>
+        </div>
+
+        <div class="bikes-grid">
+            <!-- دراجة 1 -->
+            <div class="bike-card">
+                <img src="images/yshko.jpeg" " دراجة يوشكو">
+                <div class="bike-info">
+                    <h3>دراجة يوشكو  (YSHKO)</h3>
+                    <p>مصممة بأعلى درجات الانسيابية والسرعة الخاطفة للمسافات الطويلة والطرق المعبدة.</p>
+                    <span class="badge">الأكثر طلباً للسباقات</span>
+                </div>
+            </div>
+
+            <!-- دراجة 2 -->
+            <div class="bike-card">
+                <img src="images/TREK.jpeg" alt="دراجة الجبال">
+                <div class="bike-info">
+                    <h3>الدراجات الجبلية (TREK)</h3>
+                    <p>هيكل متين ونظام تعليق متطور للتحكم الكامل في المسارات الوعرة والمغامرات.</p>
+                    <span class="badge">عشاق المغامرة</span>
+                </div>
+            </div>
+
+            <!-- دراجة 3 -->
+            <div class="bike-card">
+                <img src="images/YOYO.JPG" alt="الكابتن">
+                <div class="bike-info">
+                    <h3>الكابتن | يوسف القعود</h3>
+                    <p>لاعب سابق حاصل على شهادات كثيره ومدرب دولي معتمد من الاتحاد الدولي للدراجات، سابقاً مدرب نادي الهلال، حاصل على شهادات معتمدة وحالياً مدرب أكاديمية وقت ركوب الدراجات.</p>
+                    <span class="badge">مدرب دولي معتمد</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    <footer style="background-color: #111827; padding: 40px 20px; margin-top: 90px; border-top: 1px solid #1f2937; text-align: center; color: #9ca3af;">
+    <div style="max-width: 1300px; margin: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 40px; text-align: right;;">
+        
+        <div>
+            <h3 style="color: #10b981; margin-bottom: 15px;">تابعونا على وسائل التواصل</h3>
+            <p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px;">انضموا إلينا في مجتمع الدراجات الأكبر في الرياض. اكتشفوا أحدث العروض والفعاليات أولاً بأول.</p>
+            <div style="display: flex; gap: 15px; font-size: 1.5rem; justify-content: flex-start;">
+             <a href="https://www.instagram.com/cytime2030?igsh=MXZvMHcxZGVoeHJycA%3D%3D&utm_source=qr" target="_blank" style="color: #9ca3af; transition: color 0.3s;"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@cy.time2030?_r=1&_t=ZS-98wIACONaVu" target="_blank" style="color: #9ca3af; transition: color 0.3s;"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://snapchat.com/t/NpzetAOp" target="_blank" style="color: #9ca3af; transition: color 0.3s;"><i class="fa-brands fa-snapchat"></i></a>
+    </div>
+        </div>
+
+<div>
+    <h3 style="color: #10b981; margin-bottom: 15px;">فروعنا في الرياض</h3>
+    <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li>
+            📍 <a href="https://maps.app.goo.gl/zB9B1JTEqxoJGWLE8?g_st=ic" target="_blank" style="color: inherit; text-decoration: none;">فرع عرقه - وادي حنيفه</a>
+        </li>
+        <li>
+            📍 <a href="https://maps.app.goo.gl/rNJC9QWZ7ycXHrVP6?g_st=ic" target="_blank" style="color: inherit; text-decoration: none;">فرع حطين - (المسار الرياضي)</a>
+        </li>
+        <li>
+            📍 <a href="https://maps.app.goo.gl/M36hMWrPVqpGCUaP8?g_st=ic" target="_blank" style="color: inherit; text-decoration: none;">فرع الرمال (المسار الجبلي)</a>
+        </li>
+    </ul>
+</div>
+
+
+        <div>
+            <h3 style="color: #10b981; margin-bottom: 15px;">تواصل معنا فوراً</h3>
+    <p style="font-size: 0.95rem; margin-bottom: 8px;">
+       <a href="https://iwtsp.com/966511919432" target="_blank" style="color: inherit; text-decoration: none;">
+        <i class="fa-solid fa-phone"></i> خدمة العملاء: +966 51 191 9432
+      </a>
+    </p>
+    <p style="font-size: 0.95rem;">
+        <a href="mailto:cytime2030@gmail.com" style="color: inherit; text-decoration: none;">
+        <i class="fa-solid fa-envelope"></i> الدعم الفني: cytime2030@gmail.com
+    </a>
+    </p>
+        </div>
+        
+    </div>
+    <div style="margin-top: 30px; border-top: 1px solid #1f2937; padding-top: 20px; font-size: 0.85rem;">
+        جميع الحقوق محفوظة © 2026 CYCLES TIME
+    </div>
+</footer>
+</body>
+</html>
